@@ -85,8 +85,9 @@ if($('#qf')){const F0=$('#qf'),bt=$('button.btn',F0),ok=$('#ok'),C=F0.dataset;co
   catch{di('No pudimos enviar tu solicitud. Tus datos siguen aquí: inténtalo de nuevo o envíalos por WhatsApp.',wa())}
   bt.disabled=false;bt.textContent=tx}}
 /* ---------- Menú ---------- */
-const menu=$('#menu'),mb=$('#mb'),shut=()=>{menu.hidden=true;mb.setAttribute('aria-expanded',false);mb.textContent='Menú'};
-mb.onclick=()=>{if(!menu.hidden)return shut();scrollTo({top:0,behavior:'instant'});menu.hidden=false;mb.setAttribute('aria-expanded',true);mb.textContent='Cerrar'};menu.onclick=shut;
+const cab=$('#top'),pildora=()=>{const p=menu.hidden&&scrollY>40;if(p){const e=document.elementsFromPoint(innerWidth/2,46).find(e=>!cab.contains(e));if(e){const c=getComputedStyle(e);cab.style.setProperty('--hb',c.getPropertyValue('--b'));cab.style.setProperty('--hi',c.getPropertyValue('--i'))}}cab.classList.toggle('pil',p)};
+const menu=$('#menu'),mb=$('#mb'),shut=()=>{menu.hidden=true;document.documentElement.style.overflow='';cab.classList.remove('abre');pildora();mb.setAttribute('aria-expanded',false);mb.textContent='Menú'};
+mb.onclick=()=>{if(!menu.hidden)return shut();menu.hidden=false;document.documentElement.style.overflow='hidden';cab.classList.add('abre');pildora();mb.setAttribute('aria-expanded',true);mb.textContent='Cerrar'};menu.onclick=shut;matchMedia('(min-width:861px)').addEventListener('change',shut);addEventListener('scroll',pildora,{passive:true});setInterval(()=>scrollY>40&&pildora(),400);pildora();
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.target.closest?.('form')||e.altKey||e.metaKey||e.ctrlKey)return;const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d&&hero&&hero.vis&&go)go(d)});
 /* ---------- Logo ---------- */
 const lh=logo($('.logo'));if(fine){$('.logo').onpointerenter=()=>lh(1.9);$('.logo').onpointerleave=()=>lh(1)}

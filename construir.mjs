@@ -63,7 +63,7 @@ const servicio = i => {
 <section class="sec sin g">${T(s[7], 'h1')}<div><p class="lead">${s[8]}</p><a class="btn" href="#cotizar">Solicitar cotización</a></div></section>
 <section class="sec inc g" style="${inv(i)}">${T('Qué incluye')}<ul>${s[9].map(x => `<li><h3 class="h3">${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ul></section>
 <section class="proc" id="proceso"><div class="pin">${T('Cómo avanza ' + ['tu landing', 'tu sitio', 'tu tienda', 'tu plataforma', 'el rediseño', 'el diseño'][i])}<div class="steps">${PASOS[i].map((p, k) => `<div class="step${k ? '' : ' on'}"><div class="no">${svg(k + 1)}</div><div class="tx"><h3 class="h3">${p[0]}</h3><p>${p[1]}</p><p>Recibes: ${p[2].toLowerCase()}</p></div></div>`).join('')}</div></div></section>
-${proyectos(i === 4 ? pal(5) : inv(4))}
+${proyectos(pal(i))}
 <section class="sec fq g" style="${inv(i)}">${T('Preguntas frecuentes')}<div>${s[10].map(q => `<details><summary><h3 class="h3">${q[0]}</h3></summary><p>${q[1]}</p></details>`).join('')}</div></section>
 ${contacto(i, 'Hablemos de tu proyecto', pal(i), SEO[i][2])}
 <a class="next" href="${url(SERV[n][0])}" style="${pal(n)}"><p>Siguiente servicio: ${SERV[n][1]}</p><div class="stage" id="nx" data-palabra="${SERV[n][2]}" aria-hidden="true"></div></a>`;
@@ -114,7 +114,7 @@ ${indexar && !VISTA ? `<link rel="canonical" href="${abs(ruta)}">` : '<meta name
 ${datos ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': datos }).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body data-pagina="${tipo}" style="${pal(i)}">
 <a class="salto" href="#app">Ir al contenido</a>
-<header id="top"><a href="${url()}" class="logo" aria-label="${C.marca}, inicio">${logo}</a><nav aria-label="Principal"><a href="${ancla('#servicios')}">Servicios</a><a href="${ancla('#proyectos')}">Proyectos</a><a href="${cot}" class="btn sm">Solicitar cotización</a></nav><button type="button" id="mb" class="btn sm" aria-expanded="false" aria-controls="menu">Menú</button></header>
+<header id="top"><div class="barra"><a href="${url()}" class="logo" aria-label="${C.marca}, inicio">${logo}</a><nav aria-label="Principal"><a href="${ancla('#servicios')}">Servicios</a><a href="${ancla('#proyectos')}">Proyectos</a><a href="${cot}" class="btn sm">Solicitar cotización</a></nav><button type="button" id="mb" class="btn sm" aria-expanded="false" aria-controls="menu">Menú</button></div></header>
 <div id="menu" hidden>${SERV.map((s, k) => `<a href="${url(s[0])}" style="${pal(k)};animation-delay:${k * 45}ms">${s[1]}</a>`).join('')}<a href="${cot}" style="--b:#fff;--i:#4b0f3f;animation-delay:.27s">Solicitar cotización</a></div>
 <main id="app" tabindex="-1" style="outline:0">${cuerpo}</main>
 <footer class="foot"><nav class="fs" aria-label="Servicios">${SERV.map(s => `<a href="${url(s[0])}">${s[1]}</a>`).join('')}</nav><div class="flogo" id="fw" role="img" aria-label="${C.marca}">${logoPie}</div><div class="fb"><p>© ${C.actualizado.slice(0, 4)} ${C.marca}</p><a href="${esc(wa(INICIO[2]))}" ${externo}>WhatsApp</a><a href="mailto:${C.correo}">${C.correo}</a><a href="${url('politica-de-privacidad')}">Política de privacidad</a>${C.gtmId ? '<button type="button" id="ck-ver">Cookies</button>' : ''}</div></footer>
