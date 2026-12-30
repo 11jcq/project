@@ -2,3 +2,5 @@ dist/
 vista/
 node_modules/
 .wrangler/
+marca/web/
+marca/kit/
