@@ -2,6 +2,7 @@
 export default {
   dominio: 'https://mmilostudio.com',
   marca: 'mmilo',
+  responsable: 'Juan Camilo Quintero', // aparece en la política de privacidad
   correo: 'info@mmilostudio.com',
   whatsapp: '573157497665', // con indicativo de país, sin espacios ni +
   telefonoVisible: '+57 315 749 7665',

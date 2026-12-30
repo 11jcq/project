@@ -37,3 +37,9 @@ Con `gtmId`, Tag Manager carga solo si la persona acepta las cookies. Eventos di
 `generate_lead` (con `metodo` y `servicio`), `clic_whatsapp` y `clic_correo` (con `pagina`).
 
 Las fuentes Unbounded y Onest usan la licencia SIL Open Font License, incluida en `estatico/fuentes`.
+
+## Seguridad
+
+- El sitio es estático: no hay servidor, base de datos ni panel que atacar, ni dependencias de terceros.
+- `construir.mjs` genera en `_headers` una política (CSP) que bloquea cualquier script que no sea del sitio. Al agregar un servicio externo hay que sumarlo ahí; no uses etiquetas de "HTML personalizado" en Tag Manager, porque quedan bloqueadas.
+- `sitio.config.mjs` se valida al construir. No guardes contraseñas en este repositorio: la clave de Web3Forms y el código de Tag Manager son públicos por diseño.

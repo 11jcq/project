@@ -1,8 +1,8 @@
 // Se une a letras.mjs y a los datos de los servicios al construir (ver construir.mjs).
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,phone=()=>innerWidth<=860;
-const logo=(el,fijo)=>{const A=LG.a.match(/-?[\d.]+/g).map(Number),B=LG.b.match(/-?[\d.]+/g).map(Number);const s=el.firstChild,p=s.lastChild;let v=1,vel=0,to=1,raf=0,last=0;
- const draw=()=>{let i=0;p.setAttribute('d',LG.a.replace(/-?[\d.]+/g,()=>{const k=i++;return (A[k]+(B[k]-A[k])*v).toFixed(1)}));if(!fijo)s.setAttribute('viewBox',`0 0 ${(LG.w+(v-1)*LG.d).toFixed(1)} ${LG.h}`)};
+const logo=el=>{const A=LG.a.match(/-?[\d.]+/g).map(Number),B=LG.b.match(/-?[\d.]+/g).map(Number);const s=el.firstChild,p=s.lastChild;let v=1,vel=0,to=1,raf=0,last=0;
+ const draw=()=>{let i=0;p.setAttribute('d',LG.a.replace(/-?[\d.]+/g,()=>{const k=i++;return (A[k]+(B[k]-A[k])*v).toFixed(1)}));s.setAttribute('viewBox',`0 0 ${(LG.w+(v-1)*LG.d).toFixed(1)} ${LG.h}`)};
  const step=n=>{const dt=Math.min(.032,(n-last)/1000||.016);last=n;vel+=((to-v)*170-vel*13)*dt;v=Math.max(-.12,v+vel*dt);if(Math.abs(to-v)<.002&&Math.abs(vel)<.01){v=to;raf=0}else raf=requestAnimationFrame(step);draw()};
  draw();return (x,desde)=>{if(still)return;if(desde!=null){v=desde;vel=0;draw()}to=x;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}};
 
@@ -72,7 +72,7 @@ if($('#qf')){const F0=$('#qf'),bt=$('button.btn',F0),ok=$('#ok'),C=F0.dataset;co
  F.forEach(f=>$('#q-'+f[0]).oninput=()=>{if($('#e-'+f[0]).textContent)chk(f)});
  const wa=()=>`https://wa.me/${C.wa}?text=`+encodeURIComponent(`Hola, soy ${val('nombre')}.\nServicio: ${val('servicio')}\nContacto: ${val('contacto')}${val('proyecto')?'\n\n'+val('proyecto'):''}`);
  const di=(t,url)=>{ok.textContent=t;if(url){const a=Object.assign(document.createElement('a'),{href:url,target:'_blank',rel:'noopener',textContent:'Abrir WhatsApp'});ok.append(' ',a)}};
- F0.onsubmit=async e=>{e.preventDefault();const r=F.map(chk);di('');if(r.includes(false))return $('#q-'+F[r.indexOf(false)][0]).focus();
+ F0.onsubmit=async e=>{e.preventDefault();if(F0.botcheck.checked)return;const r=F.map(chk);di('');if(r.includes(false))return $('#q-'+F[r.indexOf(false)][0]).focus();
   if(!C.clave){window.open(wa(),'_blank','noopener');evento('generate_lead',{metodo:'whatsapp',servicio:val('servicio')});return di('Abrimos WhatsApp con tu solicitud lista para enviar. Si no se abrió, usa este enlace:',wa())}
   const datos=Object.fromEntries(new FormData(F0));if(esCorreo(val('contacto')))datos.email=val('contacto');
   const tx=bt.textContent;bt.disabled=true;bt.textContent='Enviando…';
@@ -85,9 +85,22 @@ const menu=$('#menu'),mb=$('#mb'),shut=()=>{menu.hidden=true;mb.setAttribute('ar
 mb.onclick=()=>{if(!menu.hidden)return shut();scrollTo({top:0,behavior:'instant'});menu.hidden=false;mb.setAttribute('aria-expanded',true);mb.textContent='Cerrar'};menu.onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.target.closest?.('form')||e.altKey||e.metaKey||e.ctrlKey)return;const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;if(d&&hero&&hero.vis&&go)go(d)});
 /* ---------- Logo ---------- */
-const lh=logo($('.logo')),lf=logo($('#fw'),true);
-if(fine){$('.logo').onpointerenter=()=>lh(1.9);$('.logo').onpointerleave=()=>lh(1);$('#fw').onpointerenter=()=>lf(.15);$('#fw').onpointerleave=()=>lf(1)}
-new IntersectionObserver(e=>{if(e[0].isIntersecting)lf(1,0)},{threshold:.35}).observe($('#fw'));
+const lh=logo($('.logo'));if(fine){$('.logo').onpointerenter=()=>lh(1.9);$('.logo').onpointerleave=()=>lh(1)}
+/* ---------- Pie: el punto de la i salta sobre las letras y vuelve a su sitio ---------- */
+{const fw=$('#fw'),pz=$$('.lt',fw),pt=$('.pt',fw),X=2221.6,Y=107.6,BASE=837,hun=pz.map(()=>0),vel=pz.map(()=>0);let raf=0,t0=0,prev=0,ruta=[],toque=-1;
+ // [x, y, altura del salto, duración, piezas que se hunden al caer]
+ const arcos=[[461,139,0],[904,139,1],[1349,139,2],[1792,139,3]],fin=[[X,Y,330,.5,[4]],[X,Y,110,.32,[4]],[X,Y,36,.2,[]]];
+ const saltos=desde=>[desde,...arcos.map(([x,y,p],i)=>[x,y,i?250:desde[0]<0?120:420,i?.38:.6,[p]]),...fin];
+ const pinta=(x,y,sx,sy)=>pt.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-X} ${-Y})`);
+ const paso=n=>{const dt=Math.min(.032,(n-prev)/1000);prev=n;let t=(n-t0)/1000,i=1,vivo=false;while(i<ruta.length&&t>ruta[i][3]){t-=ruta[i][3];i++}
+  while(toque<i-1){toque++;if(toque>0)ruta[toque][4].forEach(p=>vel[p]-=toque>=ruta.length-2?1.1:2.3)}
+  if(i<ruta.length){vivo=true;const[a,b]=[ruta[i-1],ruta[i]],k=t/b[3],caida=Math.min(k,1-k)*b[3],ap=i>1?Math.max(0,1-caida/.05)*.2:0,est=Math.abs(k-.5)*.14;pinta(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-4*b[2]*k*(1-k)+ap*90,1+ap-est,1-ap+est)}else pinta(X,Y,1,1);
+  pz.forEach((e,p)=>{vel[p]+=(-hun[p]*260-vel[p]*15)*dt;hun[p]+=vel[p]*dt;if(Math.abs(hun[p])>.0005||Math.abs(vel[p])>.005)vivo=true;else hun[p]=vel[p]=0;e.setAttribute('transform',`translate(0 ${BASE}) scale(1 ${(1+hun[p]).toFixed(4)}) translate(0 ${-BASE})`)});
+  raf=vivo?requestAnimationFrame(paso):0};
+ const corre=()=>{if(!raf){prev=performance.now();raf=requestAnimationFrame(paso)}};
+ const salta=desde=>{if(ruta.length&&performance.now()-t0<ruta.slice(1).reduce((a,r)=>a+r[3],0)*1000)return;ruta=saltos(desde);toque=-1;t0=performance.now();corre()};
+ if(!still){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();salta([-260,-60])}},{threshold:.6}).observe(fw);
+  pz.forEach((e,p)=>e.addEventListener('pointerenter',()=>{vel[p]-=1.6;corre()}));fw.addEventListener('click',()=>salta([X,Y]));pt.addEventListener('pointerenter',()=>salta([X,Y]))}}
 /* ---------- Cookies: Tag Manager solo carga si la persona acepta ---------- */
 const ck=$('#ck');if(ck){let v=null;try{v=localStorage.getItem('cookies')}catch{}
  const gtm=()=>{if(window.gtmListo)return;window.gtmListo=1;evento('gtm.js',{'gtm.start':Date.now()});document.head.append(Object.assign(document.createElement('script'),{async:true,src:'https://www.googletagmanager.com/gtm.js?id='+ck.dataset.gtm}))};
