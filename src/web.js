@@ -109,7 +109,7 @@ const ck=$('#ck');if(ck){let v=null;try{v=localStorage.getItem('cookies')}catch{
 /* ---------- Puntero ---------- */
 const cur=$('#cur');let cx=0,cy=0,tx=0,ty=0,sx=0,ang=0,shown=false;
 if(fine&&!still){document.documentElement.classList.add('cur');
- const upd=t=>{if(!t||!t.closest)return;const m=t.closest('input,textarea,.nav2>.ar')?'no':t.closest('.need,.next')?'ver':t.closest('a,button,summary,li[role=option]')&&!t.closest('.step.on,.p.on')?'lnk':'';cur.className=m;cur.style.opacity=m==='no'?0:1};
+ const upd=t=>{if(!t||!t.closest)return;const m=t.closest('input,textarea,.nav2>.ar')?'no':t.closest('.next')?'ver':t.closest('a,button,summary,li[role=option]')&&!t.closest('.step.on,.p.on')?'lnk':'';cur.className=m;cur.style.opacity=m==='no'?0:1};
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!shown){shown=true;cx=e.clientX;cy=e.clientY}tx=e.clientX;ty=e.clientY;upd(e.target)},{passive:true});
  const re=()=>shown&&upd(document.elementFromPoint(tx,ty));addEventListener('scroll',re,{passive:true});setInterval(re,400);
  document.documentElement.addEventListener('pointerleave',()=>{shown=false;cur.style.opacity=0});addEventListener('pointerdown',()=>cur.classList.add('dn'));addEventListener('pointerup',()=>cur.classList.remove('dn'))}

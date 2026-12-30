@@ -50,7 +50,7 @@ hoja('proteccion', 'Espacio y tamaño', 4, 0, `${T('Espacio libre y tamaño mín
 const NB = [{ f: '#ffffff', t: '#000000', nombre: 'Negro, para sellos y documentos' }, { f: '#000000', t: '#ffffff', nombre: 'Blanco, sobre fotos oscuras' }];
 hoja('versiones', 'Versiones', 4, 1, `${T('Versiones de color')}<div class="vers">${[...PARES, ...NB].map(p => `<figure style="background:${p.f};color:${p.t}">${logo()}<figcaption>${p.nombre}</figcaption></figure>`).join('')}</div><p class="lead">Las versiones en color van primero. Cada par también se puede invertir. Negro y blanco quedan para piezas a una sola tinta.</p>`);
 
-hoja('simbolo', 'El símbolo', 0, 1, `${T('El símbolo')}<div class="simb">${[0, 1, 2, 3, 4, 5].map(i => `<div>${simbolo(PARES[i])}</div>`).join('')}</div><div class="dos"><p class="lead">Es la doble m del logo dentro de un cuadrado redondeado. Sirve donde el nombre ya aparece al lado: foto de perfil, ícono de la app o pestaña del navegador.</p><p class="lead">El de uso principal es rosa y vino. En redes que recortan en círculo, usa el archivo de fondo completo, sin esquinas redondeadas.</p></div>`);
+hoja('simbolo', 'El símbolo', 0, 1, `${T('El símbolo')}<div class="simb">${[0, 1, 2, 3, 4, 5].map(i => `<div>${simbolo(PARES[i])}</div>`).join('')}</div><div class="dos"><p class="lead">Es la doble m del logo dentro de un cuadrado redondeado. Sirve donde el nombre ya aparece al lado: foto de perfil, ícono de la app o pestaña del navegador.</p><p class="lead">El de uso principal es rosa y vino. En la pestaña del navegador va en negro sobre blanco. En redes que recortan en círculo, usa la versión sin esquinas redondeadas.</p></div>`);
 
 const P0 = PARES[0], P3 = PARES[3];
 const mal = [
