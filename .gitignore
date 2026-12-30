@@ -1,0 +1,4 @@
+dist/
+vista/
+node_modules/
+.wrangler/

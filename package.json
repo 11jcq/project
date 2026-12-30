@@ -1,0 +1,10 @@
+{
+  "name": "mmilo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node construir.mjs",
+    "vista": "node construir.mjs --vista"
+  },
+  "engines": { "node": ">=18" }
+}

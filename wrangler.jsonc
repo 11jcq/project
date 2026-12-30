@@ -1,0 +1,6 @@
+{
+  // Solo se usa si se publica con Cloudflare Workers. En Cloudflare Pages no hace falta.
+  "name": "mmilo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

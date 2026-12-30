@@ -1,0 +1,20 @@
+// Datos que cambian sin tocar el diseño. Después de editar: npm run build
+export default {
+  dominio: 'https://mmilostudio.com',
+  marca: 'mmilo',
+  correo: 'info@mmilostudio.com',
+  whatsapp: '573157497665', // con indicativo de país, sin espacios ni +
+  telefonoVisible: '+57 315 749 7665',
+
+  // Formulario: clave pública de https://web3forms.com
+  // Mientras esté vacía, el formulario abre WhatsApp con el mensaje escrito.
+  web3formsKey: '',
+
+  // Google Tag Manager (GTM-XXXXXXX). Vacío = sin medición ni aviso de cookies.
+  gtmId: '',
+
+  // Solo si Search Console se verifica con etiqueta y no con el dominio.
+  searchConsole: '',
+
+  actualizado: '2026-12-30',
+};
