@@ -3,7 +3,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { ICONOS } from './src/iconos.mjs';
-import { SERV, PROY, PASOS, SEO, INICIO } from './src/datos.mjs';
+import { SERV, DETALLE, PROY, PASOS, SEO, INICIO } from './src/datos.mjs';
 import { svg, LG } from './src/letras.mjs';
 import C from './sitio.config.mjs';
 
@@ -38,7 +38,7 @@ const externo = 'target="_blank" rel="noopener"';
 const contacto = (i, titulo, colores, mensaje) => {
   const opciones = [['Todavía no lo tengo claro', '#e9e3ee', '#1d1220'], ...SERV.map(s => [s[1], s[3], s[4]])];
   const elegido = i < 0 ? 0 : i + 1;
-  return `<section class="sec ct g" id="cotizar" style="${colores};--d:${oscuro(i < 0 ? 1 : i)}"><div class="side">${T(titulo)}<p class="lead">Describe lo que necesitas en pocas líneas. Con eso preparamos una propuesta con alcance, etapas y costo.</p>
+  return `<section class="sec ct g" id="cotizar" style="${colores};--d:${oscuro(i < 0 ? 1 : i)}"><div class="side">${T(titulo)}<p class="lead">Describe lo que necesitas en pocas líneas. Con eso preparamos una propuesta con alcance, etapas y costo. Trabajamos desde ${C.ciudad}, de forma remota, con empresas de toda Colombia.</p>
 <ul class="vias"><li><a href="${esc(wa(mensaje))}" ${externo}>WhatsApp ${C.telefonoVisible}</a></li><li><a href="mailto:${C.correo}">${C.correo}</a></li></ul></div>
 <form id="qf"${C.web3formsKey ? ' action="https://api.web3forms.com/submit"' : ''} method="post" novalidate data-clave="${C.web3formsKey ? 1 : ''}" data-wa="${C.whatsapp}" data-servicio="${elegido}">
 ${C.web3formsKey ? `<input type="hidden" name="access_key" value="${esc(C.web3formsKey)}"><input type="hidden" name="subject" value="Nueva solicitud desde ${esc(C.dominio.replace('https://', ''))}"><input type="hidden" name="from_name" value="${C.marca}">` : ''}<input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -57,14 +57,16 @@ const inicio = () => `<section class="hero" id="inicio"><div class="hw nav2">${f
 ${proyectos(inv(4))}
 ${contacto(-1, 'Cuéntanos qué necesita tu empresa', inv(1), INICIO[2])}`;
 
+const fichas = l => `<ul>${l.map(x => `<li><h3 class="h3">${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ul>`;
 const servicio = i => {
-  const s = SERV[i], n = (i + 1) % 6, a = (i + 5) % 6;
+  const s = SERV[i], d = DETALLE[i], n = (i + 1) % 6, a = (i + 5) % 6;
   return `<section class="sv"><div class="hw nav2">${flecha(-1, 'Servicio anterior: ' + SERV[a][1])}<div class="stage" id="hs" data-palabra="${s[2]}" data-antes="${url(SERV[a][0])}" data-despues="${url(SERV[n][0])}" aria-hidden="true"></div>${flecha(1, 'Servicio siguiente: ' + SERV[n][1])}</div></section>
-<section class="sec sin g">${T(s[7], 'h1')}<div><p class="lead">${s[8]}</p><a class="btn" href="#cotizar">Solicitar cotización</a></div></section>
-<section class="sec inc g" style="${inv(i)}">${T('Qué incluye')}<ul>${s[9].map(x => `<li><h3 class="h3">${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ul></section>
+<section class="sec sin g">${T(s[7], 'h1')}<div><p class="lead">${d.intro}</p><a class="btn" href="#cotizar">Solicitar cotización</a></div></section>
+<section class="sec inc g" style="${inv(i)}">${T(d.h2)}${fichas(s[9])}<div class="cuando">${T(d.cuando)}<div><ul>${d.casos.map(x => `<li>${x}</li>`).join('')}</ul><p>${d.enlace[0]} <a href="${url(SERV[d.enlace[1]][0])}">${d.enlace[2]}</a>.</p></div></div></section>
 <section class="proc" id="proceso"><div class="pin">${T('Cómo avanza ' + ['tu landing', 'tu sitio', 'tu tienda', 'tu plataforma', 'el rediseño', 'el diseño'][i])}<div class="steps">${PASOS[i].map((p, k) => `<div class="step${k ? '' : ' on'}"><div class="no">${svg(k + 1)}</div><div class="tx"><h3 class="h3">${p[0]}</h3><p>${p[1]}</p><p>Recibes: ${p[2].toLowerCase()}</p></div></div>`).join('')}</div></div></section>
+<section class="sec inc g" id="precio" style="${inv(i)}"><div class="pre">${T(d.precio)}${C.precios[i] ? `<p class="h3">Desde ${esc(C.precios[i])}</p>` : ''}<p>El valor depende del alcance. Estos son los puntos que más lo cambian; la propuesta los separa por etapas y costos.</p><a class="btn" href="#cotizar">Solicitar cotización</a></div>${fichas(d.factores)}</section>
 ${proyectos(pal(i))}
-<section class="sec fq g" style="${inv(i)}">${T('Preguntas frecuentes')}<div>${s[10].map(q => `<details><summary><h3 class="h3">${q[0]}</h3></summary><p>${q[1]}</p></details>`).join('')}</div></section>
+<section class="sec fq g" style="${inv(i)}">${T(d.fq)}<div>${[...s[10], ...d.mas].map(q => `<details><summary><h3 class="h3">${q[0]}</h3></summary><p>${q[1]}</p></details>`).join('')}</div></section>
 ${contacto(i, 'Hablemos de tu proyecto', pal(i), SEO[i][2])}
 <a class="next" href="${url(SERV[n][0])}" style="${pal(n)}"><p>Siguiente servicio: ${SERV[n][1]}</p><div class="stage" id="nx" data-palabra="${SERV[n][2]}" aria-hidden="true"></div></a>`;
 };
@@ -84,12 +86,12 @@ const perdida = () => `<section class="sv"><div class="hw"><div class="stage" id
 <section class="sec sin g">${T('Esta página no existe', 'h1')}<div><p class="lead">Puede que la dirección haya cambiado o tenga un error de escritura.</p><a class="btn" href="${url()}">Ir al inicio</a></div></section>`;
 
 /* ---------- Datos estructurados ---------- */
-const negocio = { '@type': 'Organization', '@id': abs('#negocio'), name: C.marca, url: abs(), logo: abs('icono-512.png'), description: INICIO[1], email: C.correo, telephone: '+' + C.whatsapp, areaServed: { '@type': 'Country', name: 'Colombia' }, contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+' + C.whatsapp, email: C.correo, availableLanguage: 'es' } };
+const negocio = { '@type': 'Organization', '@id': abs('#negocio'), name: C.marca, url: abs(), logo: abs('icono-512.png'), description: INICIO[1], email: C.correo, telephone: '+' + C.whatsapp, address: { '@type': 'PostalAddress', addressLocality: C.ciudad, addressRegion: C.departamento, addressCountry: 'CO' }, areaServed: { '@type': 'Country', name: 'Colombia' }, contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+' + C.whatsapp, email: C.correo, availableLanguage: 'es' } };
 const datosInicio = () => [negocio, { '@type': 'WebSite', '@id': abs('#sitio'), name: C.marca, url: abs(), inLanguage: 'es-CO', publisher: { '@id': abs('#negocio') } }];
 const datosServicio = i => [negocio,
   { '@type': 'Service', name: SERV[i][1], serviceType: SEO[i][0], description: SEO[i][1], url: abs(SERV[i][0]), areaServed: { '@type': 'Country', name: 'Colombia' }, provider: { '@id': abs('#negocio') } },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: abs() }, { '@type': 'ListItem', position: 2, name: SERV[i][1], item: abs(SERV[i][0]) }] },
-  { '@type': 'FAQPage', mainEntity: SERV[i][10].map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }];
+  { '@type': 'FAQPage', mainEntity: [...SERV[i][10], ...DETALLE[i].mas].map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }];
 
 // Único script dentro del HTML. La política de seguridad solo permite este texto exacto.
 const ARRANQUE = `{const h=document.documentElement;h.className='js';try{if(sessionStorage.getItem('cubre')){h.classList.add('cubre');sessionStorage.removeItem('cubre')}}catch{}}`;

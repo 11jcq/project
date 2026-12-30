@@ -7,6 +7,13 @@ export default {
   whatsapp: '573157497665', // con indicativo de país, sin espacios ni +
   telefonoVisible: '+57 315 749 7665',
 
+  ciudad: 'Cali',
+  departamento: 'Valle del Cauca',
+
+  // Precio mínimo de cada servicio, por ejemplo '$2.000.000'. Vacío = la landing no muestra precio.
+  // Orden: landing, sitio corporativo, tienda, plataforma, auditoría y rediseño, UX/UI
+  precios: ['', '', '', '', '', ''],
+
   // Formulario: clave pública de https://web3forms.com
   // Mientras esté vacía, el formulario abre WhatsApp con el mensaje escrito.
   web3formsKey: '',
