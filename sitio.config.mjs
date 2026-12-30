@@ -12,7 +12,7 @@ export default {
 
   // Precio mínimo de cada servicio, por ejemplo '$2.000.000'. Vacío = la landing no muestra precio.
   // Orden: landing, sitio corporativo, tienda, plataforma, auditoría y rediseño, UX/UI
-  precios: ['$900.000', '$1.900.000', '$2.900.000', '$8.000.000', '$800.000', '$1.800.000'],
+  precios: ['$800.000', '$1.600.000', '$2.500.000', '$5.000.000', '$600.000', '$1.500.000'],
 
   // Formulario: clave pública de https://web3forms.com
   // Mientras esté vacía, el formulario abre WhatsApp con el mensaje escrito.
