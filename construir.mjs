@@ -53,7 +53,7 @@ const proyectos = colores => `<section class="sec" id="proyectos" style="${color
 
 const inicio = () => `<section class="hero" id="inicio"><div class="hw nav2">${flecha(-1, 'Servicio anterior')}<div class="stage" id="hs" data-palabra="${SERV[0][2]}" aria-hidden="true"></div>${flecha(1, 'Servicio siguiente')}</div><div class="tabs">${SERV.map((s, i) => `<button type="button" aria-pressed="${!i}">${esc(s[1])}</button>`).join('')}</div><div class="hf g"><h1>Diseño y desarrollo web a la medida de tu empresa</h1><p id="hp">${SERV[0][6]}</p><a class="btn" id="hb" href="${url(SERV[0][0])}">${verServicio(0)}</a></div></section>
 <section class="sec intro g" style="${pal(5)}">${T('Una sola dirección, de la estrategia al lanzamiento')}<p class="lead">Estrategia, diseño y desarrollo a cargo de la misma persona. Lo que se define al inicio es lo que se publica al final, para empresas de toda Colombia.</p></section>
-<section id="servicios"><div class="sec g" style="${pal(4)};padding-bottom:clamp(44px,5vw,84px)"><div style="grid-column:1/10">${T('¿Qué necesita resolver tu empresa?')}</div></div><div class="needs">${SERV.map((s, i) => `<a class="need${i ? '' : ' on'}" href="${url(s[0])}" style="${pal(i)}"><h3 class="h3">${s[5]}</h3><p><b>${s[1]}</b>${s[6]}</p><span class="ar"></span><span class="il">${ICONOS[i]}</span></a>`).join('')}</div></section>
+<section id="servicios"><div class="sec g" style="${pal(4)};padding-bottom:clamp(44px,5vw,84px)"><div style="grid-column:1/10">${T('¿Qué necesita resolver tu empresa?')}</div></div><div class="needs">${SERV.map((s, i) => `<a class="need${i ? '' : ' on'}" href="${url(s[0])}" style="${pal(i)}"><h3 class="h3">${s[5]}</h3><p><b>${s[1]}</b>${s[6]}</p><span class="ar"></span><span class="il" hidden>${ICONOS[i]}</span></a>`).join('')}</div></section>
 ${proyectos(inv(4))}
 ${contacto(-1, 'Cuéntanos qué necesita tu empresa', inv(1), INICIO[2])}`;
 
@@ -119,7 +119,7 @@ ${datos ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'ht
 <main id="app" tabindex="-1" style="outline:0">${cuerpo}</main>
 <footer class="foot"><nav class="fs" aria-label="Servicios">${SERV.map(s => `<a href="${url(s[0])}">${s[1]}</a>`).join('')}</nav><div class="flogo" id="fw" role="img" aria-label="${C.marca}">${logoPie}</div><div class="fb"><p>© ${C.actualizado.slice(0, 4)} ${C.marca}</p><a href="${esc(wa(INICIO[2]))}" ${externo}>WhatsApp</a><a href="mailto:${C.correo}">${C.correo}</a><a href="${url('politica-de-privacidad')}">Política de privacidad</a>${C.gtmId ? '<button type="button" id="ck-ver">Cookies</button>' : ''}</div></footer>
 ${C.gtmId ? `<div id="ck" role="region" aria-label="Aviso de cookies" data-gtm="${esc(C.gtmId)}" hidden><p>Usamos cookies para medir visitas y anuncios. Solo se activan si las aceptas. <a href="${url('politica-de-privacidad')}">Más información</a></p><div><button type="button" id="ck-no">Rechazar</button><button type="button" id="ck-si">Aceptar</button></div></div>` : ''}
-<div id="wipe" aria-hidden="true">${SERV.map((s, k) => `<i style="background:${s[3]};--n:${k}"></i>`).join('')}</div><div id="cur" aria-hidden="true"><i></i><b>Ver</b></div>
+<div id="wipe" aria-hidden="true">${SERV.map((s, k) => `<i style="background:${s[3]};--n:${k}"></i>`).join('')}</div><div id="cur" aria-hidden="true"><i></i><b>Ver</b><span></span></div>
 <script src="${archivo(JS)}" defer></script></body></html>
 `;
 };
