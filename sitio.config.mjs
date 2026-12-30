@@ -7,6 +7,7 @@ export default {
   whatsapp: '573157497665', // con indicativo de país, sin espacios ni +
   telefonoVisible: '+57 315 749 7665',
 
+  linkedin: 'https://www.linkedin.com/company/mmilostudio', // vacío = no se muestra
   ciudad: 'Cali',
   departamento: 'Valle del Cauca',
 
