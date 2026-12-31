@@ -47,6 +47,7 @@ const col=i=>{document.body.style.setProperty('--b',SERV[i].b);document.body.sty
 const hs=$('#hs'),pag=document.body.dataset.pagina;let hero=null,go=null,auto=0,svc=0;
 if(hs)hero=new Stage(hs,hs.dataset.palabra);if($('#nx'))new Stage($('#nx'),$('#nx').dataset.palabra);
 if($('.pro')){const pr=$$('.pro .p');let pc=0;const P=k=>{pc=(k+pr.length)%pr.length;pr.forEach((b,j)=>b.classList.toggle('on',j===pc));$('#cap h3').replaceWith(Object.assign(document.createElement('h3'),{className:'h3',textContent:pr[pc].dataset.nombre}));$('#cap p').textContent=pr[pc].dataset.tipo};pr.forEach((b,k)=>b.onclick=()=>P(k));arrows($('.pw'),d=>P(pc+d));}
+{const nd=$$('.need');nd.forEach(a=>{a.onpointerenter=a.onfocus=()=>nd.forEach(b=>b.classList.toggle('on',a===b))})}
 if(pag==='inicio'){
  const ht=$('#ht'),titulo=t=>{ht.replaceChildren(...t.split(' ').flatMap((w,n)=>{const e=document.createElement('span');e.className='w';e.style.setProperty('--n',n);e.textContent=w;return n?[' ',e]:[e]}));ht.className='in'};
  // Reserva el alto del título y del resumen más largos para que nada salte al cambiar de servicio
@@ -56,7 +57,6 @@ if(pag==='inicio'){
  const hp=$('#hp'),stop=()=>{clearInterval(auto);hp.setAttribute('aria-live','polite')};setHero(0,1,true);go=d=>{stop();setHero(svc+d,d)};arrows($('.hero .nav2'),go);
  $$('.tabs button').forEach((b,k)=>b.onclick=()=>{stop();if(k!==svc)setHero(k,k>=svc?1:-1)});
  if(!still)auto=setInterval(()=>{if(hero.vis&&!hero.ptr&&!document.hidden&&!$('.hf').matches(':hover,:focus-within'))setHero(svc+1,1)},5200);
- const nd=$$('.need');nd.forEach(a=>{a.onpointerenter=a.onfocus=()=>nd.forEach(b=>b.classList.toggle('on',a===b))});
 }else if(pag==='servicio'){
  const pr=$('.proc'),st=$$('.step'),span=()=>pr.offsetHeight-innerHeight;go=d=>ir(d<0?hs.dataset.antes:hs.dataset.despues);arrows($('.sv .nav2'),go);
  const sc=()=>{if(phone())return;const p=Math.max(0,Math.min(.999,-pr.getBoundingClientRect().top/span()));st.forEach((e,j)=>e.classList.toggle('on',j===Math.floor(p*4)))};sc();addEventListener('scroll',sc,{passive:true});

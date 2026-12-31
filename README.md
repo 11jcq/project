@@ -11,6 +11,7 @@ Sitio web de servicios de mmilo. Genera páginas estáticas, sin dependencias.
 |---|---|
 | Correo, WhatsApp, claves del formulario y de Google | `sitio.config.mjs` |
 | Textos de servicios, preguntas, procesos y proyectos | `src/datos.mjs` |
+| Página de Cali | `CIUDAD`, al final de `src/datos.mjs` |
 | Títulos y descripciones para buscadores | final de `src/datos.mjs` |
 | Textos del inicio y política de privacidad | `construir.mjs` |
 | Diseño | `src/estilo.css` |

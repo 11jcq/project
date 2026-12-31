@@ -3,7 +3,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { ICONOS } from './src/iconos.mjs';
-import { SERV, DETALLE, PROY, PASOS, SEO, INICIO } from './src/datos.mjs';
+import { SERV, DETALLE, PROY, PASOS, SEO, INICIO, CIUDAD } from './src/datos.mjs';
 import { svg, LG } from './src/letras.mjs';
 import C from './sitio.config.mjs';
 
@@ -35,10 +35,10 @@ const trazos = LG.f.match(/M[^M]+/g);
 const logoPie = `<svg viewBox="0 0 ${LG.w} ${LG.h}" aria-hidden="true">${[trazos[0] + trazos[1], trazos[2], trazos[3], trazos[4], trazos[5], trazos[7], LG.b].map(d => `<path class="lt" d="${d}"/>`).join('')}<path class="pt" d="${trazos[6]}"/></svg>`;
 const externo = 'target="_blank" rel="noopener"';
 
-const contacto = (i, titulo, colores, mensaje) => {
+const contacto = (i, titulo, colores, mensaje, tono = i < 0 ? 1 : i) => {
   const opciones = [['Todavía no lo tengo claro', '#e9e3ee', '#1d1220'], ...SERV.map(s => [s[1], s[3], s[4]])];
   const elegido = i < 0 ? 0 : i + 1;
-  return `<section class="sec ct g" id="cotizar" style="${colores};--d:${oscuro(i < 0 ? 1 : i)}"><div class="side">${T(titulo)}<p class="lead">Describe lo que necesitas en pocas líneas. Con eso preparamos una propuesta con alcance, etapas y costo. Trabajamos desde ${C.ciudad}, de forma remota, con empresas de toda Colombia.</p>
+  return `<section class="sec ct g" id="cotizar" style="${colores};--d:${oscuro(tono)}"><div class="side">${T(titulo)}<p class="lead">Describe lo que necesitas en pocas líneas. Con eso preparamos una propuesta con alcance, etapas y costo. Trabajamos desde ${C.ciudad}, de forma remota, con empresas de toda Colombia.</p>
 <ul class="vias"><li><a href="${esc(wa(mensaje))}" ${externo}>WhatsApp ${C.telefonoVisible}</a></li><li><a href="mailto:${C.correo}">${C.correo}</a></li></ul></div>
 <form id="qf"${C.web3formsKey ? ' action="https://api.web3forms.com/submit"' : ''} method="post" novalidate data-clave="${C.web3formsKey ? 1 : ''}" data-wa="${C.whatsapp}" data-servicio="${elegido}">
 ${C.web3formsKey ? `<input type="hidden" name="access_key" value="${esc(C.web3formsKey)}"><input type="hidden" name="subject" value="Nueva solicitud desde ${esc(C.dominio.replace('https://', ''))}"><input type="hidden" name="from_name" value="${C.marca}">` : ''}<input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -51,13 +51,24 @@ ${C.web3formsKey ? `<input type="hidden" name="access_key" value="${esc(C.web3fo
 // Misma galería en el inicio y en cada servicio; solo cambian los colores de la franja
 const proyectos = colores => `<section class="sec" id="proyectos" style="${colores}">${T('Proyectos publicados')}<div class="nav2 pw">${flecha(-1, 'Proyecto anterior')}<div class="pro">${PROY.map((p, i) => `<button type="button" class="p${i ? '' : ' on'}" data-nombre="${esc(p[1])}" data-tipo="${esc(p[2])}"><img src="${archivo(`img/${p[0]}-1440.webp`)}" srcset="${archivo(`img/${p[0]}-720.webp`)} 720w, ${archivo(`img/${p[0]}-1440.webp`)} 1440w" sizes="(max-width:860px) 94vw, 62vw" width="1440" height="900" loading="lazy" decoding="async" alt="Sitio web de ${esc(p[1])}: ${esc(p[2].toLowerCase())}"></button>`).join('')}</div>${flecha(1, 'Proyecto siguiente')}</div><div class="cap" id="cap" aria-live="polite"><h3 class="h3">${PROY[0][1]}</h3><p>${PROY[0][2]}</p></div></section>`;
 
+const necesidades = (antes, clase = '') => `<div class="needs${clase}">${SERV.map((s, i) => `<a class="need${i ? '' : ' on'}" href="${url(s[0])}" style="${pal(i)}"><h3 class="h3">${s[5]}</h3><p><b>${s[1]}</b>${antes(i)}${s[6]}</p><span class="ar"></span><span class="il" hidden>${ICONOS[i]}</span></a>`).join('')}</div>`;
 const inicio = () => `<section class="hero" id="inicio"><div class="hw nav2">${flecha(-1, 'Servicio anterior')}<div class="stage" id="hs" data-palabra="${SERV[0][2]}" aria-hidden="true"></div>${flecha(1, 'Servicio siguiente')}</div><div class="tabs">${SERV.map((s, i) => `<button type="button" aria-pressed="${!i}">${esc(s[1])}</button>`).join('')}</div><div class="hf g"><h1 id="ht">Diseño y desarrollo web a la medida de tu empresa</h1><p id="hp">${SERV[0][6]}</p><a class="btn" id="hb" href="${url(SERV[0][0])}">${verServicio(0)}</a></div></section>
 <section class="sec intro g" style="${pal(5)}">${T('Una sola dirección, de la estrategia al lanzamiento')}<p class="lead">Estrategia, diseño y desarrollo a cargo de la misma persona. Lo que se define al inicio es lo que se publica al final, para empresas de toda Colombia.</p></section>
-<section id="servicios"><div class="sec g" style="${pal(4)};padding-bottom:clamp(44px,5vw,84px)"><div style="grid-column:1/10">${T('¿Qué necesita resolver tu empresa?')}</div></div><div class="needs">${SERV.map((s, i) => `<a class="need${i ? '' : ' on'}" href="${url(s[0])}" style="${pal(i)}"><h3 class="h3">${s[5]}</h3><p><b>${s[1]}</b>${s[6]}</p><span class="ar"></span><span class="il" hidden>${ICONOS[i]}</span></a>`).join('')}</div></section>
+<section id="servicios"><div class="sec g" style="${pal(4)};padding-bottom:clamp(44px,5vw,84px)"><div style="grid-column:1/10">${T('¿Qué necesita resolver tu empresa?')}</div></div>${necesidades(() => '')}</section>
 ${proyectos(inv(4))}
 ${contacto(-1, 'Cuéntanos qué necesita tu empresa', inv(1), INICIO[2])}`;
 
 const fichas = l => `<ul>${l.map(x => `<li><h3 class="h3">${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ul>`;
+const ciudad = () => {
+  const c = CIUDAD, i = c.color;
+  return `<section class="sv"><div class="hw"><div class="stage" id="hs" data-palabra="${c.palabra}" aria-hidden="true"></div></div></section>
+<section class="sec sin g">${T(c.h1, 'h1')}<div><p class="lead">${c.intro}</p><a class="btn" href="#cotizar">Solicitar cotización</a></div></section>
+<section id="servicios"><div class="sec g" style="${inv(i)};padding-bottom:clamp(44px,5vw,84px)"><div style="grid-column:1/10">${T(c.servicios)}</div></div>${necesidades(k => `Desde ${esc(C.precios[k])} COP. `, ' ver')}</section>
+<section class="sec inc g" style="${inv(i)}">${T(c.h2)}${fichas(c.negocios)}<div class="cuando">${T(c.cuando)}<div><ul>${c.casos.map(x => `<li>${x}</li>`).join('')}</ul><p>${c.enlace[0]} <a href="${url(SERV[c.enlace[1]][0])}">${c.enlace[2]}</a>.</p></div></div></section>
+${proyectos(pal(i))}
+<section class="sec fq g" style="${inv(i)}">${T(c.fq)}<div>${c.preguntas(C.precios).map(q => `<details><summary><h3 class="h3">${q[0]}</h3></summary><p>${q[1]}</p></details>`).join('')}</div></section>
+${contacto(-1, 'Cuéntanos qué necesita tu negocio', pal(i), c.seo[2], i)}`;
+};
 const servicio = i => {
   const s = SERV[i], d = DETALLE[i], n = (i + 1) % 6, a = (i + 5) % 6;
   return `<section class="sv"><div class="hw nav2">${flecha(-1, 'Servicio anterior: ' + SERV[a][1])}<div class="stage" id="hs" data-palabra="${s[2]}" data-antes="${url(SERV[a][0])}" data-despues="${url(SERV[n][0])}" aria-hidden="true"></div>${flecha(1, 'Servicio siguiente: ' + SERV[n][1])}</div></section>
@@ -93,13 +104,18 @@ const datosServicio = i => [negocio,
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: abs() }, { '@type': 'ListItem', position: 2, name: SERV[i][1], item: abs(SERV[i][0]) }] },
   { '@type': 'FAQPage', mainEntity: [...SERV[i][10], ...DETALLE[i].mas].map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }];
 
+const datosCiudad = () => { const c = CIUDAD, u = abs(c.ruta); return [negocio,
+  { '@type': 'Service', name: 'Diseño web en ' + C.ciudad, serviceType: 'Diseño y desarrollo web', description: c.seo[1], url: u, areaServed: { '@type': 'City', name: C.ciudad, containedInPlace: { '@type': 'AdministrativeArea', name: C.departamento } }, provider: { '@id': abs('#negocio') } },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: abs() }, { '@type': 'ListItem', position: 2, name: 'Diseño web en ' + C.ciudad, item: u }] },
+  { '@type': 'FAQPage', mainEntity: c.preguntas(C.precios).map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }]; };
+
 // Único script dentro del HTML. La política de seguridad solo permite este texto exacto.
 const ARRANQUE = `{const h=document.documentElement;h.className='js';try{if(sessionStorage.getItem('cubre')){h.classList.add('cubre');sessionStorage.removeItem('cubre')}}catch{}}`;
 
 /* ---------- Página completa ---------- */
 const pagina = ({ ruta, tipo, i = 0, titulo, descripcion, cuerpo, datos, indexar = true }) => {
-  const esInicio = tipo === 'inicio', imagen = abs(`compartir/${tipo === 'servicio' ? ruta : 'inicio'}.png`);
-  const cot = tipo === 'inicio' || tipo === 'servicio' ? '#cotizar' : url('', '#cotizar');
+  const esInicio = tipo === 'inicio', imagen = abs(`compartir/${tipo === 'servicio' || tipo === 'ciudad' ? ruta : 'inicio'}.png`);
+  const cot = tipo !== 'texto' ? '#cotizar' : url('', '#cotizar');
   const ancla = a => (esInicio ? a : url('', a));
   const completo = `${titulo} | ${C.marca}`;
   return `<!DOCTYPE html>
@@ -119,7 +135,7 @@ ${datos ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'ht
 <header id="top"><div class="barra"><a href="${url()}" class="logo" aria-label="${C.marca}, inicio">${logo}</a><nav aria-label="Principal"><a href="${ancla('#servicios')}">Servicios</a><a href="${ancla('#proyectos')}">Proyectos</a><a href="${cot}" class="btn sm">Solicitar cotización</a></nav><button type="button" id="mb" class="btn sm" aria-expanded="false" aria-controls="menu">Menú</button></div></header>
 <div id="menu" hidden>${SERV.map((s, k) => `<a href="${url(s[0])}" style="${pal(k)};animation-delay:${k * 45}ms">${s[1]}</a>`).join('')}<a href="${cot}" style="--b:#fff;--i:#4b0f3f;animation-delay:.27s">Solicitar cotización</a></div>
 <main id="app" tabindex="-1" style="outline:0">${cuerpo}</main>
-<footer class="foot"><nav class="fs" aria-label="Servicios">${SERV.map(s => `<a href="${url(s[0])}">${s[1]}</a>`).join('')}</nav><div class="flogo" id="fw" role="img" aria-label="${C.marca}">${logoPie}</div><div class="fb"><p>© ${C.actualizado.slice(0, 4)} ${C.marca}</p><a href="${esc(wa(INICIO[2]))}" ${externo}>WhatsApp</a>${C.linkedin ? `<a href="${esc(C.linkedin)}" ${externo}>LinkedIn</a>` : ''}<a href="mailto:${C.correo}">${C.correo}</a><a href="${url('politica-de-privacidad')}">Política de privacidad</a>${C.gtmId ? '<button type="button" id="ck-ver">Cookies</button>' : ''}</div></footer>
+<footer class="foot"><nav class="fs" aria-label="Servicios">${SERV.map(s => `<a href="${url(s[0])}">${s[1]}</a>`).join('')}</nav><div class="flogo" id="fw" role="img" aria-label="${C.marca}">${logoPie}</div><div class="fb"><p>© ${C.actualizado.slice(0, 4)} ${C.marca}</p><a href="${esc(wa(INICIO[2]))}" ${externo}>WhatsApp</a>${C.linkedin ? `<a href="${esc(C.linkedin)}" ${externo}>LinkedIn</a>` : ''}<a href="${url(CIUDAD.ruta)}">Diseño web en ${C.ciudad}</a><a href="mailto:${C.correo}">${C.correo}</a><a href="${url('politica-de-privacidad')}">Política de privacidad</a>${C.gtmId ? '<button type="button" id="ck-ver">Cookies</button>' : ''}</div></footer>
 ${C.gtmId ? `<div id="ck" role="region" aria-label="Aviso de cookies" data-gtm="${esc(C.gtmId)}" hidden><p>Usamos cookies para medir visitas y anuncios. Solo se activan si las aceptas. <a href="${url('politica-de-privacidad')}">Más información</a></p><div><button type="button" id="ck-no">Rechazar</button><button type="button" id="ck-si">Aceptar</button></div></div>` : ''}
 <div id="wipe" aria-hidden="true">${SERV.map((s, k) => `<i style="background:${s[3]};--n:${k}"></i>`).join('')}</div><div id="cur" aria-hidden="true"><i></i><b>Ver</b><span></span></div>
 <script src="${archivo(JS)}" defer></script></body></html>
@@ -141,6 +157,7 @@ const JS = conHuella('web', 'js', `{\n${leer('./src/letras.mjs').replace(/^expor
 const paginas = [
   { ruta: '', tipo: 'inicio', titulo: INICIO[0], descripcion: INICIO[1], cuerpo: inicio(), datos: datosInicio() },
   ...SERV.map((s, i) => ({ ruta: s[0], tipo: 'servicio', i, titulo: SEO[i][0], descripcion: SEO[i][1], cuerpo: servicio(i), datos: datosServicio(i) })),
+  { ruta: CIUDAD.ruta, tipo: 'ciudad', i: CIUDAD.color, titulo: CIUDAD.seo[0], descripcion: CIUDAD.seo[1], cuerpo: ciudad(), datos: datosCiudad() },
   { ruta: 'politica-de-privacidad', tipo: 'texto', i: 4, titulo: 'Política de privacidad', descripcion: `Qué datos recibe ${C.marca}, para qué los usa y cómo pedir que se corrijan o eliminen.`, cuerpo: privacidad() },
 ];
 for (const p of paginas) guardar((p.ruta || 'index') + '.html', pagina(p));

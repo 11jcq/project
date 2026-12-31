@@ -25,5 +25,5 @@ export default {
   // Solo si Search Console se verifica con etiqueta y no con el dominio.
   searchConsole: '',
 
-  actualizado: '2026-12-30',
+  actualizado: '2026-12-31',
 };
